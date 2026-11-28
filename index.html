@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Little Things — Our Memories</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h1>little things<span>.</span></h1>
+            <p>a little place for our memories</p>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">MENU</p>
+
+            <button class="nav-link active" data-page="home">
+                <span>⌂</span> Home
+            </button>
+
+            <button class="nav-link" data-page="gallery">
+                <span>▦</span> Our Gallery
+            </button>
+
+            <button class="nav-link" data-page="albums">
+                <span>▤</span> Our Albums
+            </button>
+
+            <button class="nav-link" data-page="favorites">
+                <span>♡</span> Favorites
+            </button>
+
+            <p class="nav-label special-label">SPECIAL MOMENTS</p>
+
+            <button class="nav-link" data-page="exchange">
+                <span>↗</span> Photo Exchange
+            </button>
+
+            <button class="nav-link" data-page="together">
+                <span>▣</span> Together Mode
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-decoration">♡</div>
+            <p>Made of little moments.</p>
+            <small>Just for the two of us.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="date-text" id="current-date"></p>
+                <h2 id="page-heading">A little corner of ours.</h2>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <span>Our little space</span>
+            </div>
+
+        </header>
+
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+
+            <div class="welcome-card">
+
+                <div class="welcome-text">
+                    <p class="eyebrow">WELCOME TO OUR LITTLE WORLD</p>
+
+                    <h2>
+                        Collecting little things,<br>
+                        <i>keeping them forever.</i>
+                    </h2>
+
+                    <p>
+                        Every picture has a story.
+                        Let's keep our little moments here.
+                    </p>
+
+                    <button class="primary-button" id="explore-button">
+                        Explore our memories →
+                    </button>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="polaroid hero-polaroid">
+                        <img
+                            src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600"
+                            alt="Sunset memory"
+                        >
+                        <p>somewhere in time ♡</p>
+                    </div>
+                    <span class="sparkle">✳</span>
+                    <span class="heart-decoration">♡</span>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">A COLLECTION OF MEMORIES</p>
+                    <h2>Recent moments</h2>
+                </div>
+
+                <button class="text-button" id="see-all">
+                    See all →
+                </button>
+            </div>
+
+
+            <div class="photo-grid" id="home-gallery">
+
+                <!-- Photos will be displayed here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- GALLERY PAGE -->
+        <section id="gallery" class="page">
+
+
+<div class="upload-section">
+  <h2>Add a Little Memory</h2>
+  <p>Every little moment deserves to be kept.</p>
+
+  <div class="upload-buttons">
+    <button id="camera-button" type="button">
+      📷 Take a Photo
+    </button>
+
+    <button id="gallery-button" type="button">
+      🖼️ Choose from Gallery
+    </button>
+  </div>
+
+  <input
+    type="file"
+    id="camera-input"
+    accept="image/*"
+    capture="environment"
+    hidden
+  />
+
+  <input
+    type="file"
+    id="gallery-input"
+    accept="image/*"
+    multiple
+    hidden
+  />
+
+  <div id="photo-preview"></div>
+
+  <input
+    type="text"
+    id="photo-caption"
+    placeholder="Write a little caption..."
+  />
+
+  <select id="photo-album">
+    <option value="Unsorted">Unsorted</option>
+    <option value="Our Moments">Our Moments</option>
+    <option value="Random Days">Random Days</option>
+    <option value="Special Days">Special Days</option>
+  </select>
+
+  <button id="upload-button" type="button">
+    Upload Memory
+  </button>
+</div>
+
+
+            <div class="page-intro">
+                <p class="eyebrow">ALL THE LITTLE THINGS</p>
+                <h2>Our Gallery</h2>
+                <p>A collection of moments worth remembering.</p>
+            </div>
+
+            <div class="gallery-toolbar">
+                <span id="photo-count">0 memories</span>
+
+                <button class="primary-button" id="upload-button">
+                    + Add a memory
+                </button>
+
+                <input
+                    type="file"
+                    id="photo-input"
+                    accept="image/*"
+                    multiple
+                    hidden
+                >
+            </div>
+
+            <div class="photo-grid" id="gallery-grid"></div>
+
+        </section>
+
+
+        <!-- ALBUMS PAGE -->
+        <section id="albums" class="page">
+
+            <div class="page-intro">
+                <p class="eyebrow">MEMORIES IN LITTLE BOXES</p>
+                <h2>Our Albums</h2>
+                <p>Every moment deserves its own little space.</p>
+            </div>
+
+            <div class="album-grid" id="album-grid"></div>
+
+        </section>
+
+
+        <!-- FAVORITES PAGE -->
+        <section id="favorites" class="page">
+
+            <div class="page-intro">
+                <p class="eyebrow">THE ONES WE LOVE</p>
+                <h2>Our Favorites ♡</h2>
+                <p>Some moments are just too special.</p>
+            </div>
+
+            <div class="photo-grid" id="favorites-grid"></div>
+
+        </section>
+
+
+        <!-- EXCHANGE PAGE -->
+        <section id="exchange" class="page">
+
+            <div class="special-card">
+                <p class="eyebrow">A LITTLE SURPRISE</p>
+                <h2>Photo Exchange</h2>
+
+                <p>
+                    A random picture, a random moment,
+                    a little piece of someone's day.
+                </p>
+
+                <button class="primary-button" id="exchange-button">
+                    Surprise me ♡
+                </button>
+
+                <div id="exchange-result"></div>
+            </div>
+
+        </section>
+
+
+        <!-- TOGETHER PAGE -->
+        <section id="together" class="page">
+
+            <div class="special-card">
+                <p class="eyebrow">EVEN MILES APART</p>
+                <h2>Together Mode</h2>
+
+                <p>
+                    Two pictures, one little memory.
+                    Let's make our own polaroid.
+                </p>
+
+                <button class="primary-button" id="together-button">
+                    Create our polaroid ♡
+                </button>
+
+                <p class="coming-soon">
+                    Our little photo studio is coming soon.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="main-footer">
+            <p>Made with love, for all the little things. ♡</p>
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
