@@ -1,0 +1,716 @@
+
+/* =========================
+   1. BASIC SETTINGS
+========================= */
+
+:root {
+    --background: #f8f5ef;
+    --paper: #fffdf8;
+    --brown: #74604f;
+    --dark: #493d33;
+    --muted: #a99b8c;
+    --pink: #e9b9b4;
+    --border: #e9e1d6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* =========================
+   2. SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 35px 25px;
+    background: var(--paper);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.brand h1 span {
+    color: var(--pink);
+}
+
+.brand p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.navigation {
+    margin-top: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.special-label {
+    margin-top: 30px;
+}
+
+.nav-link {
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.nav-link span {
+    margin-right: 12px;
+    font-size: 17px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #f3ece3;
+    color: var(--dark);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.footer-decoration {
+    color: var(--pink);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+
+/* =========================
+   3. MAIN CONTENT
+========================= */
+
+.main-content {
+    margin-left: 250px;
+    padding: 35px 55px;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.date-text,
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.topbar h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--pink);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-family: 'Playfair Display', serif;
+}
+
+
+/* =========================
+   4. WELCOME CARD
+========================= */
+
+.welcome-card {
+    background: #efe7dc;
+    border-radius: 15px;
+    min-height: 310px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.welcome-text {
+    max-width: 470px;
+    z-index: 1;
+}
+
+.welcome-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    line-height: 1.3;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.welcome-text h2 i {
+    color: #a98776;
+}
+
+.welcome-text > p:not(.eyebrow) {
+    font-size: 13px;
+    color: var(--brown);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.primary-button {
+    border: none;
+    border-radius: 7px;
+    padding: 13px 20px;
+    background: var(--brown);
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.primary-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+.welcome-decoration {
+    position: relative;
+    margin-right: 35px;
+}
+
+.polaroid {
+    background: white;
+    padding: 12px 12px 35px;
+    box-shadow: 0 8px 25px #493d3320;
+    transform: rotate(7deg);
+    position: relative;
+}
+
+.hero-polaroid {
+    width: 180px;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+}
+
+.polaroid p {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.sparkle {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    font-size: 35px;
+    color: #c49b80;
+}
+
+.heart-decoration {
+    position: absolute;
+    bottom: -25px;
+    left: -35px;
+    font-size: 40px;
+    color: #d49a9b;
+}
+
+
+/* =========================
+   5. SECTION HEADINGS
+========================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 45px 0 20px;
+}
+
+.section-heading h2,
+.page-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.text-button {
+    border: none;
+    background: transparent;
+    color: var(--brown);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+
+/* =========================
+   6. PAGE MANAGEMENT
+========================= */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-intro {
+    margin-bottom: 30px;
+}
+
+.page-intro > p:last-child {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   7. PHOTO GALLERY
+========================= */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.photo-card {
+    background: white;
+    padding: 10px 10px 16px;
+    box-shadow: 0 4px 15px #493d330c;
+    transform: rotate(-1deg);
+    transition: 0.25s;
+    position: relative;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.photo-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 0 10px 25px #493d3315;
+}
+
+.photo-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-info {
+    padding: 12px 3px 0;
+}
+
+.photo-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.photo-info p {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.favorite-button {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    border: none;
+    background: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    color: #b9a89b;
+}
+
+.favorite-button.liked {
+    color: #d47d83;
+}
+
+
+/* =========================
+   8. GALLERY TOOLBAR
+========================= */
+
+.gallery-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================
+   9. ALBUMS
+========================= */
+
+.album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.album-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.album-card:hover {
+    transform: translateY(-4px);
+}
+
+.album-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.album-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.album-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+
+/* =========================
+   10. SPECIAL PAGES
+========================= */
+
+.special-card {
+    background: #efe7dc;
+    border-radius: 15px;
+    padding: 65px 30px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.special-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.special-card > p:not(.eyebrow) {
+    color: var(--brown);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.coming-soon {
+    margin-top: 25px !important;
+    color: var(--muted) !important;
+}
+
+#exchange-result {
+    margin-top: 30px;
+}
+
+.exchange-photo {
+    max-width: 230px;
+    margin: auto;
+}
+
+.exchange-photo img {
+    width: 100%;
+    padding: 10px 10px 35px;
+    background: white;
+    transform: rotate(-3deg);
+}
+
+.exchange-photo p {
+    font-family: 'Playfair Display', serif;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   11. FOOTER
+========================= */
+
+.main-footer {
+    text-align: center;
+    padding: 45px 0 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================
+   12. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+    .main-content {
+        padding: 30px;
+    }
+
+    .photo-grid,
+    .album-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-text h2 {
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        padding: 10px 5px;
+        z-index: 100;
+        border-right: none;
+        border-top: 1px solid var(--border);
+    }
+
+    .brand,
+    .sidebar-footer,
+    .nav-label {
+        display: none;
+    }
+
+    .navigation {
+        margin: 0;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 0;
+    }
+
+    .nav-link {
+        flex: 1;
+        text-align: center;
+        padding: 10px 2px;
+        font-size: 9px;
+    }
+
+    .nav-link span {
+        display: block;
+        font-size: 19px;
+        margin: 0 0 4px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 25px 18px 100px;
+    }
+
+    .topbar {
+        margin-bottom: 25px;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .topbar h2 {
+        font-size: 21px;
+    }
+
+    .welcome-card {
+        padding: 25px;
+        min-height: 370px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-text h2 {
+        font-size: 28px;
+    }
+
+    .welcome-decoration {
+        align-self: flex-end;
+        margin: 20px 25px 15px 0;
+    }
+
+    .hero-polaroid {
+        width: 130px;
+    }
+
+    .polaroid img {
+        height: 105px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .album-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .album-card {
+        padding: 16px;
+    }
+
+    .section-heading h2,
+    .page-intro h2 {
+        font-size: 23px;
+    }
+
+}
+
+/* LITTLE THINGS PHOTO UPLOAD */
+
+.upload-section {
+  margin: 30px auto;
+  padding: 24px;
+  max-width: 600px;
+  background: #fffaf3;
+  border: 1px solid #e8ddce;
+  border-radius: 16px;
+}
+
+.upload-section h2 {
+  font-family: Georgia, serif;
+  color: #514338;
+}
+
+.upload-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.upload-buttons button,
+#upload-button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #82705e;
+  color: white;
+  cursor: pointer;
+}
+
+#photo-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.preview-item {
+  position: relative;
+  width: 110px;
+  height: 120px;
+  padding: 6px;
+  background: white;
+  box-shadow: 0 2px 8px #00000020;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-item button {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  border: none;
+  border-radius: 50%;
+  background: #9b5148;
+  color: white;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+#photo-caption,
+#photo-album {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ddd0c0;
+  border-radius: 8px;
+}
