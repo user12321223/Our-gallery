@@ -511,7 +511,7 @@ function renderPhotoPreview() {
 }
 
 (function () {
-  const API_URL = "MASUKKAN_URL_EXEC_KAMU";
+  const API_URL = "https://script.google.com/macros/s/AKfycbxhnlWNdICbopNKGYNHYMYaSJvXNW0rHeM3gRvwzRvHu3RChMKqjN-2omXrqxC-1px5/exec";
 
   window.littleThingsPingCallback = function (response) {
     console.log("Respons Apps Script:", response);
