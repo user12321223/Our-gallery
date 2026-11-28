@@ -227,58 +227,6 @@ function renderPhotos() {
    6. PHOTO UPLOAD
 ========================= */
 
-const uploadButton = document.getElementById("upload-button");
-const photoInput = document.getElementById("photo-input");
-
-uploadButton.addEventListener("click", () => {
-
-    photoInput.click();
-
-});
-
-photoInput.addEventListener("change", (event) => {
-
-    const selectedFiles = Array.from(event.target.files);
-
-    selectedFiles.forEach(file => {
-
-        if (!file.type.startsWith("image/")) {
-            return;
-        }
-
-        // Create temporary image URL
-        const imageURL = URL.createObjectURL(file);
-
-        const newPhoto = {
-
-            id: nextId++,
-
-            title: file.name.replace(/\.[^/.]+$/, ""),
-
-            image: imageURL,
-
-            date: new Date().toISOString().slice(0, 10),
-
-            favorite: false,
-
-            album: "Random Moments",
-
-            owner: "Al"
-
-        };
-
-        photos.unshift(newPhoto);
-
-    });
-
-    renderPhotos();
-
-    // Reset file input
-    photoInput.value = "";
-
-});
-
-
 /* =========================
    7. ALBUMS
 ========================= */
@@ -561,3 +509,28 @@ function renderPhotoPreview() {
     photoPreview.appendChild(wrapper);
   });
 }
+
+(function () {
+  const API_URL = "MASUKKAN_URL_EXEC_KAMU";
+
+  window.littleThingsPingCallback = function (response) {
+    console.log("Respons Apps Script:", response);
+
+    if (response.success) {
+      alert("Berhasil! GitHub Pages terhubung ke Apps Script.");
+    }
+  };
+
+  const script = document.createElement("script");
+
+  script.src =
+    API_URL +
+    "?callback=littleThingsPingCallback&t=" +
+    Date.now();
+
+  script.onerror = function () {
+    alert("Koneksi gagal. Periksa URL dan izin Apps Script.");
+  };
+
+  document.body.appendChild(script);
+})();
